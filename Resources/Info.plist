@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>ru</string>
+    <key>CFBundleDisplayName</key><string>StudyOverlay</string>
+    <key>CFBundleName</key><string>StudyOverlay</string>
+    <key>CFBundleIdentifier</key><string>local.sandric.StudyOverlay</string>
+    <key>CFBundleExecutable</key><string>StudyOverlay</string>
+    <key>CFBundleIconFile</key><string>StudyOverlay.icns</string>
+    <key>CFBundleVersion</key><string>4</string>
+    <key>CFBundleShortVersionString</key><string>1.3</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.education</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSScreenCaptureUsageDescription</key><string>По вашей команде StudyOverlay отправляет снимок активного окна браузера в OpenRouter для разбора упражнения.</string>
+    <key>NSDocumentsFolderUsageDescription</key><string>StudyOverlay сохраняет журнал запросов, ответов и пометок в Documents/StudyOverlay/log.jsonl.</string>
+</dict>
+</plist>

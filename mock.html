@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+  <title>StudyOverlay Mock · Español</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:#142c3c;background:#fff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{background:#173449;color:#fff}
+    nav,main,footer{width:min(720px,92vw);margin:0 auto}
+    nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    nav{height:60px;font-size:15px}
+    nav strong{letter-spacing:.03em;font-size:18px}
+    nav span{color:#cbdde8}
+    main{padding:clamp(26px,6vh,70px) 0}
+    h1{font-size:21px;font-weight:650;margin:0}
+    progress{width:100%;height:8px;display:block;margin:16px 0 42px;accent-color:#078578}
+    p{margin:0 0 10px;color:#516779;font-size:17px}
+    img{display:block;width:100%;height:auto;margin:0 0 26px}
+    label{display:block;margin-bottom:8px;font-size:14px;font-weight:600}
+    input,button{font:inherit;border-radius:7px;min-height:44px}
+    input{padding:12px 14px;width:100%;border:1px solid #9db1c1}
+    input:focus{outline:2px solid #08786d;outline-offset:1px}
+    button{min-width:105px;border:0;padding:0 18px;font-weight:600;background:#087c72;color:#fff;cursor:pointer}
+    button:hover{background:#04655c}
+    button[disabled]{opacity:.35;cursor:default}
+    button.secondary{background:#eef3f6;color:#2b485d}
+    form .line{margin-top:24px}
+    footer{font-size:13px;border-top:1px solid #e4eaee;padding:18px 0;color:#587182;flex-wrap:wrap}
+    #counters{font-variant-numeric:tabular-nums}
+    @media(max-width:480px){nav span{display:none}h1{font-size:18px}}
+  </style>
+</head>
+<body>
+  <header><nav><strong>Español A1</strong><span>StudyOverlay Mock</span></nav></header>
+  <main>
+    <div class="line"><h1 id="number"></h1><span>Presente de indicativo</span></div>
+    <progress id="progress" max="60"></progress>
+    <p>Completa la frase con la forma correcta del verbo.</p>
+    <img id="task" width="720" height="90" alt="Ejercicio de conjugación">
+    <form id="quiz">
+      <label for="answer">Tu respuesta</label>
+      <input id="answer" placeholder="Escribe aquí" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off">
+      <div class="line">
+        <button class="secondary" type="button" id="back">Back</button>
+        <button type="submit" id="next">Next</button>
+      </div>
+    </form>
+  </main>
+  <footer>
+    <span>Для работы без сети выберите «Открыть тест» в StudyOverlay</span>
+    <span id="counters">Blur 0 · Paste 0 · Hidden 0</span>
+  </footer>
+  <script>
+    const get = id => document.getElementById(id);
+    const subjects = ['Yo', 'Tú', 'Él', 'Nosotros', 'Vosotros', 'Ellos'];
+    const tasks = [
+      ['tener','dos hermanos'],['ser','de Madrid'],['vivir','en Sevilla'],
+      ['hablar','español'],['ir','al cine'],['estar','en casa'],
+      ['comer','fruta'],['hacer','ejercicio'],['querer','viajar'],['leer','un libro']
+    ];
+    let i=0, blurCount=0, pasteCount=0, hiddenCount=0;
+    const answers=[];
+    function display() {
+      const [verb,tail]=tasks[Math.floor(i/6)];
+      const line=subjects[i%6]+' ______ ('+verb+') '+tail+'.';
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="720" height="90" viewBox="0 0 720 90"><rect width="720" height="90" fill="white"/><text x="0" y="58" font-family="Helvetica,Arial,sans-serif" fill="#152f41" font-size="33" font-weight="500">'+line+'</text></svg>';
+      get('task').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      get('task').alt=line;
+      get('number').textContent='Question '+(i+1)+' of 60';
+      get('progress').value=i+1;
+      document.title='StudyOverlay Mock · Español · '+(i+1);
+      get('answer').value=answers[i]||'';
+      get('back').disabled=i===0;
+      get('next').textContent=i===59?'Restart':'Next';
+      get('answer').focus({preventScroll:true});
+    }
+    function counters(){
+      get('counters').textContent='Blur '+blurCount+' · Paste '+pasteCount+' · Hidden '+hiddenCount;
+    }
+    get('quiz').addEventListener('submit',e=>{
+      e.preventDefault();
+      answers[i]=get('answer').value;
+      if(i===59)answers.length=0;
+      i=(i+1)%60;
+      display();
+    });
+    get('back').addEventListener('click',()=>{
+      answers[i]=get('answer').value;
+      i=Math.max(i-1,0);display();
+    });
+    window.addEventListener('blur',()=>{blurCount++;counters()});
+    document.addEventListener('paste',()=>{pasteCount++;counters()});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenCount++;counters()}});
+    display();
+  </script>
+</body>
+</html>
