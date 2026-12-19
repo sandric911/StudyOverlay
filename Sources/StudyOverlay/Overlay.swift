@@ -260,20 +260,15 @@ private final class DotView: NSView {
         dirtyRect.fill(using: .copy)
         let center = CGPoint(x: bounds.midX, y: bounds.midY)
         let dot = NSBezierPath(ovalIn: bounds.insetBy(dx: 4, dy: 4))
-        NSColor(white: 0.96, alpha: 0.94).setFill()
+        NSColor(srgbRed: 0.88, green: 0.88, blue: 0.88, alpha: 0.42).setFill()
         dot.fill()
-        NSColor(white: 0.24, alpha: 0.7).setStroke()
-        dot.lineWidth = 1
-        dot.stroke()
-        guard progress > 0 else { return }
+        guard progress > 0, progress < 1 else { return }
 
         let ring = NSBezierPath()
         ring.appendArc(withCenter: center, radius: 7.5, startAngle: 90,
                        endAngle: 90 - progress * 360, clockwise: true)
         ring.lineCapStyle = .round
-        ring.lineWidth = 2.8
-        ring.stroke()
-        NSColor.white.setStroke()
+        NSColor(srgbRed: 0.72, green: 0.72, blue: 0.72, alpha: 0.68).setStroke()
         ring.lineWidth = 1.5
         ring.stroke()
     }

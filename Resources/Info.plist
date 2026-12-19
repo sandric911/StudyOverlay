@@ -8,8 +8,8 @@
     <key>CFBundleIdentifier</key><string>local.sandric.StudyOverlay</string>
     <key>CFBundleExecutable</key><string>StudyOverlay</string>
     <key>CFBundleIconFile</key><string>StudyOverlay.icns</string>
-    <key>CFBundleVersion</key><string>4</string>
-    <key>CFBundleShortVersionString</key><string>1.3</string>
+    <key>CFBundleVersion</key><string>5</string>
+    <key>CFBundleShortVersionString</key><string>1.3.1</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.education</string>

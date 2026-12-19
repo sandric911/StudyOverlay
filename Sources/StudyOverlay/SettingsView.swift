@@ -372,11 +372,10 @@ struct SettingsView: View {
         SectionBox("Управление наведением") {
             HStack(alignment: .top, spacing: 13) {
                 ZStack {
-                    Circle().stroke(Color.secondary.opacity(0.22), lineWidth: 1)
-                    Circle().trim(from: 0, to: 0.70).stroke(accent, style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+                    Circle().trim(from: 0, to: 0.70)
+                        .stroke(Color(.sRGB, white: 0.72, opacity: 0.68), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
                         .rotationEffect(.degrees(-90))
-                    Circle().fill(Color(white: 0.93)).frame(width: 10, height: 10)
-                        .overlay(Circle().stroke(Color.gray.opacity(0.45), lineWidth: 0.75))
+                    Circle().fill(Color(.sRGB, white: 0.88, opacity: 0.42)).frame(width: 10, height: 10)
                 }.frame(width: 17, height: 17).padding(.top, 1).accessibilityHidden(true)
                 Note("Задержите курсор на точке на 1 секунду. Кольцо заполнится и появится подсказка. Чтобы перелистнуть длинный ответ, скрыть последний экран или отменить запрос, отведите курсор и наведите снова. Клики проходят на страницу.")
             }
